@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/webp" href="mark.webp">
+<title>Gran Sorteo · Páramos Mágicos</title>
+<meta name="description" content="Participa en el Gran Sorteo de Páramos Mágicos de Capacho.">
+<meta name="theme-color" content="#184126">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,50&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: amanecer ilustrado en el páramo → registro en tarjeta blanca → paso de Instagram → firma. Un solo mundo de marca (verde), sin tema oscuro alterno. */
+:root{
+  color-scheme:dark;
+  --green:#184126;      /* verde páramo (fondo de marca) */
+  --green-deep:#0E2716; /* cielo antes del alba */
+  --green-mid:#2D5E35;
+  --lime:#8BB844;       /* frailejón */
+  --orange:#D85C31;     /* sol */
+  --orange-soft:#F08A55;
+  --white:#FFFFFF;
+  --mist:#E8F0DF;       /* texto suave sobre verde */
+  --ink:#16301E;        /* texto sobre blanco */
+  --muted:#5E7364;
+  --line:#D5E2CC;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Figtree',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{background:var(--green)}
+body{font-family:var(--body);color:var(--mist);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.display{font-family:var(--display);font-variation-settings:"SOFT" 50;font-weight:500;letter-spacing:-.01em}
+
+/* ---------- HERO: amanecer en el páramo ---------- */
+.hero{position:relative;height:100svh;min-height:620px;max-height:940px;overflow:hidden;isolation:isolate;text-align:center;
+  background:linear-gradient(180deg,var(--green-deep) 0%,#173A22 45%,#2C5A30 70%,#3F6E34 100%)}
+.scene{position:absolute;inset:auto 0 0 0;height:62%;z-index:-1}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.sun{transform:translateY(120px);opacity:0;animation:rise 3s .3s cubic-bezier(.2,.6,.2,1) forwards}
+@keyframes rise{to{transform:none;opacity:1}}
+.glow{opacity:0;animation:fade 3s .8s ease-out forwards}
+@keyframes fade{to{opacity:1}}
+.ridge{opacity:0;transform:translateY(40px);animation:up 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.r1{animation-delay:.5s}.r2{animation-delay:.75s}.r3{animation-delay:1s}.r4{animation-delay:1.2s}
+@keyframes up{to{opacity:1;transform:none}}
+.mist{animation:drift 22s linear infinite alternate;opacity:.55}
+.mist.m2{animation-duration:30s;animation-direction:alternate-reverse;opacity:.35}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+
+.hero-top{padding-top:calc(30px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center}
+.badge{width:92px;height:92px;border-radius:50%;opacity:0;transform:scale(.85);animation:pop 1s .2s cubic-bezier(.2,.8,.2,1.2) forwards;
+  box-shadow:0 0 0 6px rgba(255,255,255,.08),0 14px 30px -10px rgba(0,0,0,.6)}
+@keyframes pop{to{opacity:1;transform:none}}
+.eyebrow{margin-top:22px;font-size:clamp(12px,3.4vw,15px);font-weight:600;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;color:var(--lime);opacity:0;animation:fadeUp .9s .7s ease-out forwards}
+.big{font-size:min(17vw,118px);line-height:.88;margin-top:8px;font-weight:600}
+.big .w{display:block;opacity:0;transform:translateY(24px);animation:fadeUp 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.big .w1{animation-delay:.95s;color:var(--white)}
+.big .w2{animation-delay:1.15s;font-style:italic;background:linear-gradient(100deg,#B8431F 0%,#D85C31 30%,#FFC9A6 46%,#D85C31 62%,#B8431F 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fadeUp 1.1s 1.15s cubic-bezier(.2,.7,.2,1) forwards,shine 5s 2.6s linear infinite;padding:0 .08em .06em}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+@keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
+.place{margin-top:16px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);opacity:0;animation:fadeUp .9s 1.6s ease-out forwards}
+.scroll-cue{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:0;animation:fadeUp 1s 2.4s ease-out forwards}
+.scroll-cue .line{width:1px;height:44px;background:linear-gradient(var(--orange),transparent);position:relative;overflow:hidden}
+.scroll-cue .line::after{content:"";position:absolute;left:-1px;top:-14px;width:3px;height:14px;border-radius:2px;background:var(--orange-soft);animation:drip 1.8s 3s ease-in-out infinite}
+@keyframes drip{0%{top:-14px;opacity:0}20%{opacity:1}100%{top:44px;opacity:0}}
+.scroll-cue:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--orange-soft);outline-offset:4px}
+
+/* ---------- INTRIGA ---------- */
+.tease{background:var(--green);padding-block:64px 44px;text-align:center}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--orange-soft)}
+.tease h2{font-size:clamp(32px,8.4vw,52px);line-height:1.08;margin:12px auto 0;max-width:12em;color:var(--white);text-wrap:balance}
+.tease h2 em{color:var(--lime)}
+.tease p.copy{color:var(--mist);opacity:.85;font-size:15.5px;max-width:34ch;margin:14px auto 0}
+.frame{position:relative;max-width:400px;margin:38px auto 0;padding:34px 26px 30px;border-radius:200px 200px 24px 24px;
+  background:radial-gradient(120% 90% at 50% 0%,#245433 0%,var(--green) 70%);border:1px solid rgba(139,184,68,.45)}
+.frame .wordmark{width:min(300px,82%);margin:26px auto 0}
+.frame .mark{width:132px;margin:0 auto;border-radius:50%}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:26px auto 0;max-width:420px}
+.chips span{font-size:12.5px;color:var(--white);border:1px solid rgba(232,240,223,.28);border-radius:999px;padding:7px 13px}
+
+/* reveal: visible en reposo; el script lo oculta antes de animarlo */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+
+/* ---------- REGISTRO ---------- */
+.reg{background:var(--green);padding-block:8px 64px}
+.card{max-width:500px;margin:0 auto;background:var(--white);color:var(--ink);border-radius:24px;padding:32px 22px 26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.65);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--lime) 0 50%,var(--orange) 50% 100%)}
+.step{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+.card header{text-align:center}
+.card h2{font-size:30px;line-height:1.12;color:var(--green);text-wrap:balance}
+.card p.lead{color:var(--muted);font-size:14.5px;margin:8px auto 22px;max-width:34ch}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.row{grid-template-columns:1fr;gap:0}}
+label{display:block;margin-bottom:14px;min-width:0}
+label span{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:6px;color:var(--green)}
+input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#F6F9F2;border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s;color-scheme:light}
+input::placeholder{color:#8A9A8E;opacity:1}
+input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(139,184,68,.3);background:var(--white)}
+input.err{border-color:#C0392B;background:#FDF3F1}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;border:0;border-radius:999px;padding:17px;cursor:pointer;background:var(--orange);color:var(--white);text-align:center;text-decoration:none;margin-top:6px;transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:13px;color:#C0392B;text-align:center;min-height:18px;margin-top:10px}
+.done{display:none;text-align:center;padding:6px 0}
+.done .check{width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--white);display:grid;place-items:center;margin:0 auto 12px;font-size:26px;font-weight:700}
+.done p{color:var(--muted);margin:10px auto 0;max-width:34ch;font-size:14.5px}
+.card.sent form{display:none}
+.card.sent .done{display:block}
+
+/* ---------- INSTAGRAM ---------- */
+.ig{background:var(--white);padding-block:52px 0;position:relative}
+.ig::before{content:"";position:absolute;left:0;right:0;top:-1px;height:60px;background:var(--green);border-radius:0 0 50% 50% / 0 0 100% 100%}
+.ig-box{position:relative;max-width:500px;margin:0 auto;background:var(--green);color:var(--white);border-radius:24px;padding:32px 22px 24px;text-align:center;overflow:hidden;box-shadow:0 24px 50px -26px rgba(24,65,38,.7)}
+.ig-box::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--orange);opacity:.16}
+.ig-box .step{color:var(--lime)}
+.ig-box h2{font-size:clamp(28px,7.4vw,36px);line-height:1.1;text-wrap:balance}
+.ig-box h2 em{color:var(--orange-soft)}
+.ig-box p{color:var(--mist);opacity:.88;font-size:14.5px;margin:10px auto 22px;max-width:34ch}
+.btn-ig{display:flex;align-items:center;justify-content:center;gap:10px;animation:pulse 2.4s ease-in-out infinite}
+.btn-ig svg{width:20px;height:20px}
+@keyframes pulse{0%,100%{box-shadow:0 10px 26px -10px rgba(216,92,49,.8),0 0 0 0 rgba(216,92,49,.45)}50%{box-shadow:0 10px 26px -10px rgba(216,92,49,.8),0 0 0 10px rgba(216,92,49,0)}}
+.profile{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--white);text-decoration:none;text-align:left;transition:background .2s}
+.profile:hover{background:rgba(255,255,255,.1)}
+.avatar{width:46px;height:46px;border-radius:50%;padding:2px;background:linear-gradient(45deg,var(--lime),var(--orange));flex:none}
+.avatar img{width:100%;height:100%;border-radius:50%;border:2px solid var(--green)}
+.profile div{min-width:0}
+.profile b{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile small{font-size:12px;color:var(--mist);opacity:.8}
+.profile .follow{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--lime);border-radius:999px;padding:7px 12px;flex:none}
+
+/* ---------- FOOTER ---------- */
+footer{display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--white);padding-block:44px calc(40px + env(safe-area-inset-bottom,0px));font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+footer::before{content:"";width:40px;height:2px;background:linear-gradient(90deg,var(--lime) 0 50%,var(--orange) 50% 100%);margin-bottom:8px}
+footer a{display:block;transition:opacity .2s}
+footer a:hover{opacity:.75}
+footer img{height:26px;width:auto}
+
+@media (prefers-reduced-motion:reduce){
+  .sun,.glow,.ridge,.badge,.eyebrow,.big .w,.place,.scroll-cue{animation:none;opacity:1;transform:none}
+  .mist,.btn-ig,.scroll-cue .line::after{animation:none}
+  .big .w2{animation:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#F08A55" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#F08A55" stop-opacity="0"/>
+        </radialGradient>
+        <symbol id="frai" viewBox="0 0 40 90">
+          <rect x="17" y="28" width="6" height="62" rx="2" fill="#0E2716"/>
+          <g fill="#0E2716">
+            <ellipse cx="20" cy="22" rx="5" ry="16"/>
+            <ellipse cx="20" cy="22" rx="5" ry="16" transform="rotate(35 20 30)"/>
+            <ellipse cx="20" cy="22" rx="5" ry="16" transform="rotate(-35 20 30)"/>
+            <ellipse cx="20" cy="24" rx="4" ry="14" transform="rotate(65 20 32)"/>
+            <ellipse cx="20" cy="24" rx="4" ry="14" transform="rotate(-65 20 32)"/>
+          </g>
+        </symbol>
+      </defs>
+      <circle class="glow" cx="640" cy="250" r="260" fill="url(#g-glow)"/>
+      <circle class="sun" cx="640" cy="250" r="110" fill="#D85C31"/>
+      <path class="ridge r1" fill="#2D5E35" d="M0 330 L120 280 L230 300 L360 220 L470 270 L560 200 L700 285 L820 230 L960 290 L1080 240 L1200 280 V600 H0Z"/>
+      <path class="mist" fill="#E8F0DF" fill-opacity=".18" d="M-100 330 Q150 300 400 325 T900 318 T1400 330 V360 H-100Z"/>
+      <path class="ridge r2" fill="#4C8A3C" d="M0 390 L150 330 L260 360 L420 290 Q470 270 520 300 L640 210 Q660 198 680 214 L860 360 L980 330 L1200 380 V600 H0Z"/>
+      <path class="ridge r3" fill="#8BB844" d="M0 470 Q180 400 330 430 T620 400 Q760 380 900 430 T1200 420 V600 H0Z"/>
+      <path class="mist m2" fill="#E8F0DF" fill-opacity=".22" d="M-120 455 Q200 430 520 450 T1100 445 T1400 455 V485 H-120Z"/>
+      <path class="ridge r4" fill="#184126" d="M0 520 Q200 480 420 505 T860 495 T1200 505 V600 H0Z"/>
+      <g class="ridge r4">
+        <use href="#frai" x="110" y="430" width="40" height="90"/>
+        <use href="#frai" x="160" y="460" width="28" height="64"/>
+        <use href="#frai" x="960" y="420" width="44" height="98"/>
+        <use href="#frai" x="1020" y="455" width="30" height="68"/>
+        <use href="#frai" x="1080" y="440" width="36" height="80"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-top gut">
+    <a href="#" id="logo" target="_blank" rel="noopener" aria-label="Instagram de Páramos Mágicos"><img class="badge" src="mark.webp" alt="Páramos Mágicos de Capacho"></a>
+    <p class="eyebrow">Participa y gana</p>
+    <h1 class="display big" aria-label="Gran sorteo"><span class="w w1">Gran</span><span class="w w2">Sorteo</span></h1>
+    <p class="place">Capacho · Táchira</p>
+  </div>
+  <a class="scroll-cue" href="#descubre"><span>Desliza y descubre</span><span class="line"></span></a>
+</header>
+
+<section class="tease gut" id="descubre">
+  <p class="kicker rv">Algo especial te espera</p>
+  <h2 class="display rv d1">Vive la magia del <em>páramo</em></h2>
+  <p class="copy rv d2">Montaña, frailejones y amaneceres entre la neblina. Regístrate y participa por un premio sorpresa en los Páramos Mágicos de Capacho.</p>
+  <div class="frame rv">
+    <img class="mark" src="mark.webp" alt="">
+    <img class="wordmark" src="wordmark.webp" alt="Páramos Mágicos de Capacho">
+  </div>
+  <div class="chips rv d1"><span>Naturaleza y montaña</span><span>Capacho, Táchira</span><span>Experiencias mágicas</span></div>
+</section>
+
+<section class="reg gut">
+  <div class="card rv" id="card">
+    <form id="f" novalidate>
+      <header>
+        <span class="step">Paso 1</span>
+        <h2 class="display">Regístrate para participar</h2>
+        <p class="lead">Déjanos tus datos para inscribirte y poder contactarte si resultas ganador.</p>
+      </header>
+      <div class="row">
+        <label for="nombre"><span>Nombre</span><input id="nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required></label>
+        <label for="apellido"><span>Apellido</span><input id="apellido" name="apellido" autocomplete="family-name" placeholder="Tu apellido" required></label>
+      </div>
+      <label for="telefono"><span>Teléfono</span><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="0414 123 4567" required></label>
+      <label for="correo"><span>Correo electrónico</span><input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required></label>
+      <button class="btn" type="submit" id="btn">Quiero participar</button>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <div class="done" aria-live="polite">
+      <div class="check">✓</div>
+      <h2 class="display">¡Ya estás registrado!</h2>
+      <p>Falta un paso: completa la dinámica en la publicación de Instagram para que tu participación cuente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ig gut" id="ig">
+  <div class="ig-box rv">
+    <span class="step">Paso 2 · Obligatorio</span>
+    <h2 class="display">Completa los pasos en <em>Instagram</em></h2>
+    <p>Tu participación solo es válida si sigues la dinámica de la publicación oficial del sorteo.</p>
+    <a class="btn btn-ig" id="post" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>
+      Ir a la publicación
+    </a>
+    <a class="profile" id="profile" href="#" target="_blank" rel="noopener">
+      <span class="avatar"><img src="mark.webp" alt=""></span>
+      <div><b id="handle">Páramos Mágicos de Capacho</b><small>Capacho, Táchira</small></div>
+      <span class="follow">Seguir</span>
+    </a>
+  </div>
+</section>
+
+<footer class="gut"><span>Diseñado por</span><a id="wise" href="#" target="_blank" rel="noopener" aria-label="Instagram de Wais Digital"><img src="wais-navy.webp" alt="Wais"></a></footer>
+
+<iframe name="gf" style="display:none" title="envío"></iframe>
+
+<script>
+/* =================== CONFIGURACIÓN =================== */
+const CONFIG = {
+  FORM_ID: "",                                   // ID del Google Form (entre /d/e/ y /viewform)
+  ENTRY: { nombre: "", apellido: "", telefono: "", correo: "" }, // entry.XXXXX del enlace prellenado
+  POST_URL: "",                                  // publicación del sorteo
+  IG_HANDLE: "",                                 // usuario de Instagram, sin @ (ej. paramosmagicos)
+  IG_URL: "https://www.instagram.com/",          // perfil de Páramos Mágicos
+  WISE_URL: "https://www.instagram.com/"         // Instagram de Wais Digital
+};
+/* ===================================================== */
+const $ = id => document.getElementById(id);
+document.documentElement.classList.add('js');
+const igUrl = CONFIG.IG_HANDLE ? 'https://www.instagram.com/' + CONFIG.IG_HANDLE + '/' : CONFIG.IG_URL;
+$('logo').href = $('profile').href = igUrl;
+$('post').href = CONFIG.POST_URL || igUrl;
+$('wise').href = CONFIG.WISE_URL;
+if (CONFIG.IG_HANDLE) $('handle').textContent = '@' + CONFIG.IG_HANDLE;
+
+/* Aparición al bajar */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold: .15}) : null;
+document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+setTimeout(() => document.querySelectorAll('.rv').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }), 50);
+
+/* Parallax suave del paisaje */
+const scene = document.querySelector('.scene'); let ticking = false;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+    const y = Math.min(scrollY, innerHeight); scene.style.transform = 'translateY(' + (y * .22) + 'px)'; ticking = false; }); }, {passive: true});
+}
+
+/* Envío */
+const f = $('f'), msg = $('msg'), btn = $('btn');
+const reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+f.addEventListener('submit', e => {
+  e.preventDefault(); msg.textContent = '';
+  let bad = null;
+  for (const el of f.querySelectorAll('input[name]')) {
+    const v = el.value.trim();
+    const wrong = !v || (el.name === 'correo' && !reEmail.test(v)) || (el.name === 'telefono' && v.replace(/\D/g, '').length < 7);
+    el.classList.toggle('err', wrong); if (wrong && !bad) bad = el;
+  }
+  if (bad) { msg.textContent = 'Revisa los campos marcados.'; bad.focus(); return; }
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  if (CONFIG.FORM_ID) {
+    const g = document.createElement('form');
+    g.method = 'POST'; g.target = 'gf';
+    g.action = 'https://docs.google.com/forms/d/e/' + CONFIG.FORM_ID + '/formResponse';
+    for (const k in CONFIG.ENTRY) { const i = document.createElement('input'); i.type = 'hidden'; i.name = CONFIG.ENTRY[k]; i.value = f.elements[k].value.trim(); g.appendChild(i); }
+    document.body.appendChild(g); g.submit(); g.remove();
+  }
+  setTimeout(() => { $('card').classList.add('sent'); $('ig').scrollIntoView({behavior: 'smooth', block: 'start'}); }, 900);
+});
+</script>
+</body>
+</html>
