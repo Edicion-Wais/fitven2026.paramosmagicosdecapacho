@@ -137,6 +137,22 @@ input.err{border-color:#C0392B;background:#FDF3F1}
 .profile small{font-size:12px;color:var(--mist);opacity:.8}
 .profile .follow{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--lime);border-radius:999px;padding:7px 12px;flex:none}
 
+.how{list-style:none;display:flex;flex-direction:column;gap:14px;text-align:left;position:relative;z-index:1}
+.how>li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 14px}
+.how .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange);color:var(--white);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:17px}
+.how-body{min-width:0;flex:1}
+.how h3{font-size:15px;font-weight:600;line-height:1.35;color:var(--white);margin-top:5px}
+.how .btn-ig{margin-top:14px;font-size:13px;padding:14px}
+.accounts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:440px){.accounts{grid-template-columns:minmax(0,1fr)}}
+.accounts a{display:flex;align-items:center;gap:7px;min-width:0;padding:9px 10px;border-radius:12px;background:var(--white);color:var(--green);text-decoration:none;font-size:12.5px;font-weight:600;transition:transform .15s,background .2s}
+.accounts a:hover{background:#F1F7E8;transform:translateY(-1px)}
+.accounts svg{width:16px;height:16px;flex:none;color:var(--orange)}
+.accounts span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rules{position:relative;z-index:1;margin-top:16px;text-align:left;font-size:12.5px;line-height:1.5;color:var(--mist);border-top:1px dashed rgba(232,240,223,.3);padding-top:14px}
+.rules b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:4px}
+.ig-box .rules p{margin:0;max-width:none;font-size:12.5px;opacity:.85}
+
 /* ---------- FOOTER ---------- */
 footer{display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--white);padding-block:44px calc(40px + env(safe-area-inset-bottom,0px));font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 footer::before{content:"";width:40px;height:2px;background:linear-gradient(90deg,var(--lime) 0 50%,var(--orange) 50% 100%);margin-bottom:8px}
@@ -235,17 +251,38 @@ footer img{height:26px;width:auto}
 <section class="ig gut" id="ig">
   <div class="ig-box rv">
     <span class="step">Paso 2 · Obligatorio</span>
-    <h2 class="display">Completa los pasos en <em>Instagram</em></h2>
-    <p>Tu participación solo es válida si sigues la dinámica de la publicación oficial del sorteo.</p>
-    <a class="btn btn-ig" id="post" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>
-      Ir a la publicación
-    </a>
-    <a class="profile" id="profile" href="#" target="_blank" rel="noopener">
-      <span class="avatar"><img src="mark.webp" alt=""></span>
-      <div><b id="handle">Páramos Mágicos de Capacho</b><small>Capacho, Táchira</small></div>
-      <span class="follow">Seguir</span>
-    </a>
+    <h2 class="display">¿Cómo <em>participar</em>?</h2>
+    <p>Tu participación solo es válida si completas estos dos pasos en Instagram.</p>
+    <ol class="how">
+      <li>
+        <span class="num">1</span>
+        <div class="how-body">
+          <h3>Sigue en Instagram las cuentas de todos los miembros de Páramos Mágicos de Capacho</h3>
+          <ul class="accounts">
+          <li><a href="https://www.instagram.com/santelmo_criadero/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg><span>@santelmo_criadero</span></a></li>
+          <li><a href="https://www.instagram.com/santacruz_gl/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg><span>@santacruz_gl</span></a></li>
+          <li><a href="https://www.instagram.com/360glamping_ve/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg><span>@360glamping_ve</span></a></li>
+          <li><a href="https://www.instagram.com/posadaventisquero/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg><span>@posadaventisquero</span></a></li>
+          <li><a href="https://www.instagram.com/clubdemontana.aguamiel/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg><span>@clubdemontana.aguamiel</span></a></li>
+          <li><a href="https://www.instagram.com/glamping.aguamiel/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg><span>@glamping.aguamiel</span></a></li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <div class="how-body">
+          <h3>Comenta la publicación del concurso y etiqueta a la persona con quien te gustaría descubrir los Páramos Mágicos de Capacho</h3>
+          <a class="btn btn-ig" id="post" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>
+            Ir a la publicación
+          </a>
+        </div>
+      </li>
+    </ol>
+    <div class="rules">
+      <b>Condiciones</b>
+      <p>Solo se permitirá un comentario por participante. No se aceptarán etiquetas de famosos, marcas o cuentas ficticias. Se verificará el cumplimiento de todos los requisitos para validar al ganador.</p>
+    </div>
   </div>
 </section>
 
@@ -267,10 +304,9 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 document.documentElement.classList.add('js');
 const igUrl = CONFIG.IG_HANDLE ? 'https://www.instagram.com/' + CONFIG.IG_HANDLE + '/' : CONFIG.IG_URL;
-$('logo').href = $('profile').href = igUrl;
+$('logo').href = igUrl;
 $('post').href = CONFIG.POST_URL || igUrl;
 $('wise').href = CONFIG.WISE_URL;
-if (CONFIG.IG_HANDLE) $('handle').textContent = '@' + CONFIG.IG_HANDLE;
 
 /* Aparición al bajar */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
