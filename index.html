@@ -179,6 +179,7 @@ input.err{border-color:#C0392B;background:#FDF3F1}
 .accounts span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rules{position:relative;z-index:1;margin-top:16px;text-align:left;font-size:12.5px;line-height:1.5;color:var(--mist);border-top:1px dashed rgba(232,240,223,.3);padding-top:14px}
 .rules b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:4px}
+.ig-box .rules p+p{margin-top:8px}
 .ig-box .rules p{margin:0;max-width:none;font-size:12.5px;opacity:.85}
 
 /* ---------- FOOTER ---------- */
@@ -260,6 +261,7 @@ footer img{height:26px;width:auto}
       <label for="nombre"><span>Nombre y apellido</span><input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre y apellido" required></label>
       <label for="telefono"><span>Teléfono</span><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="0414 123 4567" required></label>
       <label for="correo"><span>Correo electrónico</span><input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required></label>
+      <label for="instagram"><span>Usuario de Instagram</span><input id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@tuusuario" required></label>
       <label for="origen"><span>¿De dónde nos visitas?</span><input id="origen" name="origen" autocomplete="address-level2" placeholder="Ciudad o estado" required></label>
       <button class="btn" type="submit" id="btn">Quiero participar</button>
       <p class="msg" id="msg" role="alert"></p>
@@ -306,6 +308,7 @@ footer img{height:26px;width:auto}
     <div class="rules">
       <b>Condiciones</b>
       <p>Solo se permitirá un comentario por participante. No se aceptarán etiquetas de famosos, marcas o cuentas ficticias. Se verificará el cumplimiento de todos los requisitos para validar al ganador.</p>
+      <p>El premio solo será válido para personas que asistan a FITVEN 2026 y estén registradas en nuestra base de datos. Las fechas para disfrutar la experiencia estarán sujetas a previa disponibilidad.</p>
     </div>
     <div class="latest">
       <a class="post" id="profile" href="#" target="_blank" rel="noopener">
@@ -338,7 +341,7 @@ footer img{height:26px;width:auto}
 /* =================== CONFIGURACIÓN =================== */
 const CONFIG = {
   FORM_ID: "1FAIpQLSfGQ0yJrnS40-dsa7WCORUeP_hsNZY8jAXL2x8S4s6ZigHSdg", // Google Form "Sorteo Fitven 2026"
-  ENTRY: { nombre: "entry.816224733", telefono: "entry.411879700", correo: "entry.14543412", origen: "entry.1667148342" },
+  ENTRY: { nombre: "entry.816224733", telefono: "entry.411879700", correo: "entry.14543412", origen: "entry.1667148342", instagram: "" },
   POST_URL: "",                                  // publicación del sorteo
   IG_HANDLE: "paramosmagicosdecapacho",                                 // usuario de Instagram, sin @ (ej. paramosmagicos)
   IG_URL: "https://www.instagram.com/",          // perfil de Páramos Mágicos
@@ -374,7 +377,7 @@ f.addEventListener('submit', e => {
   let bad = null;
   for (const el of f.querySelectorAll('input[name]')) {
     const v = el.value.trim();
-    const wrong = !v || (el.name === 'correo' && !reEmail.test(v)) || (el.name === 'telefono' && v.replace(/\D/g, '').length < 7);
+    const wrong = !v || (el.name === 'correo' && !reEmail.test(v)) || (el.name === 'telefono' && v.replace(/\D/g, '').length < 7) || (el.name === 'instagram' && v.replace(/^@/, '').length < 2);
     el.classList.toggle('err', wrong); if (wrong && !bad) bad = el;
   }
   if (bad) { msg.textContent = 'Revisa los campos marcados.'; bad.focus(); return; }
@@ -383,7 +386,7 @@ f.addEventListener('submit', e => {
     const g = document.createElement('form');
     g.method = 'POST'; g.target = 'gf';
     g.action = 'https://docs.google.com/forms/d/e/' + CONFIG.FORM_ID + '/formResponse';
-    for (const k in CONFIG.ENTRY) { const i = document.createElement('input'); i.type = 'hidden'; i.name = CONFIG.ENTRY[k]; i.value = f.elements[k].value.trim(); g.appendChild(i); }
+    for (const k in CONFIG.ENTRY) { if (!CONFIG.ENTRY[k]) continue; const i = document.createElement('input'); i.type = 'hidden'; i.name = CONFIG.ENTRY[k]; i.value = f.elements[k].value.trim(); g.appendChild(i); }
     document.body.appendChild(g); g.submit(); g.remove();
   }
   setTimeout(() => { $('card').classList.add('sent'); $('ig').scrollIntoView({behavior: 'smooth', block: 'start'}); }, 900);
