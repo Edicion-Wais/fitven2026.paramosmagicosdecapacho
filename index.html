@@ -153,10 +153,21 @@ input.err{border-color:#C0392B;background:#FDF3F1}
 .how-body{min-width:0;flex:1}
 .how h3{font-size:15px;font-weight:600;line-height:1.35;color:var(--white);margin-top:5px}
 .latest{position:relative;margin-top:22px;text-align:left}
-.latest>b{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
-.latest .profile{margin-top:0}
-.latest .post-embed+.profile{margin-top:12px}
-.latest .btn-ig{margin-top:14px}
+.latest .btn-ig{margin-top:16px}
+.post{display:block;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#262626;text-align:left;box-shadow:0 10px 30px -14px rgba(0,0,0,.5);transition:transform .2s}
+.post:hover{transform:translateY(-2px)}
+.post-top{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post-top .avatar{width:36px;height:36px}
+.post-top .avatar img{border-color:#fff}
+.post-top div{min-width:0}
+.post-top b{display:block;font-size:13.5px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.post-top small{font-size:11.5px;color:#737373}
+.post-top .follow{margin-left:auto;font-size:13px;font-weight:700;color:#0095F6;flex:none}
+.post img.shot{width:100%;aspect-ratio:4/5;object-fit:cover}
+.post-foot{padding:10px 12px 14px;font-size:13px;line-height:1.45}
+.post-foot .icons{display:flex;gap:14px;margin-bottom:6px}
+.post-foot .icons svg{width:22px;height:22px}
+.post-foot .more{color:#737373;margin-top:4px}
 .post-embed{border-radius:14px;overflow:hidden;background:var(--white)}
 .post-embed .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .how .btn-ig{margin-top:14px;font-size:13px;padding:14px}
@@ -297,12 +308,22 @@ footer img{height:26px;width:auto}
       <p>Solo se permitirá un comentario por participante. No se aceptarán etiquetas de famosos, marcas o cuentas ficticias. Se verificará el cumplimiento de todos los requisitos para validar al ganador.</p>
     </div>
     <div class="latest">
-      <b>Última publicación</b>
-      <div class="post-embed" id="embed" hidden></div>
-      <a class="profile" id="profile" href="#" target="_blank" rel="noopener">
-        <span class="avatar"><img src="mark.webp" alt=""></span>
-        <div><b>@paramosmagicosdecapacho</b><small>Instagram oficial</small></div>
-        <span class="follow">Seguir</span>
+      <a class="post" id="profile" href="#" target="_blank" rel="noopener">
+        <div class="post-top">
+          <span class="avatar"><img src="mark.webp" alt=""></span>
+          <div><b>paramosmagicosdecapacho</b><small>Capacho, Táchira</small></div>
+          <span class="follow">Seguir</span>
+        </div>
+        <img class="shot" src="post.webp" alt="Publicación de Páramos Mágicos de Capacho" loading="lazy">
+        <div class="post-foot">
+          <div class="icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 4v5h-5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 3 11 14M22 3l-7 19-4-8-8-4z"/></svg>
+          </div>
+          <b>paramosmagicosdecapacho</b> Gana una experiencia todo incluido ✦ Sorteo Fitven 2026.
+          <div class="more">Ver perfil en Instagram →</div>
+        </div>
       </a>
       <a class="btn btn-ig" id="post2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg> Ir a la publicación</a>
     </div>
@@ -329,11 +350,6 @@ document.documentElement.classList.add('js');
 const igUrl = CONFIG.IG_HANDLE ? 'https://www.instagram.com/' + CONFIG.IG_HANDLE + '/' : CONFIG.IG_URL;
 $('logo').href = $('profile').href = igUrl;
 $('post').href = $('post2').href = CONFIG.POST_URL || igUrl;
-if (CONFIG.POST_URL) {
-  const em = $('embed'); em.hidden = false;
-  em.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + CONFIG.POST_URL.split('?')[0] + '" data-instgrm-version="14"></blockquote>';
-  const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s);
-}
 $('wise').href = CONFIG.WISE_URL;
 
 /* Aparición al bajar */
