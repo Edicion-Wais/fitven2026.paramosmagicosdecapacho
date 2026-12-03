@@ -81,7 +81,13 @@ img{display:block;max-width:100%}
 .tease{background:var(--green);padding-block:72px 56px;text-align:center}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--orange-soft)}
 .tease h2{font-size:clamp(34px,9vw,56px);line-height:1.12;margin:0 auto;max-width:12em;color:var(--white);text-wrap:balance}
-.tease h2 em{color:var(--orange-soft)}
+.headline{display:flex;flex-direction:column;align-items:center;gap:6px}
+.headline span{display:block}
+.headline .l1{font-size:clamp(24px,6.6vw,38px);color:var(--white)}
+.headline .l2{font-size:clamp(40px,11.5vw,80px);line-height:1;color:var(--orange-soft);text-transform:uppercase;white-space:nowrap;padding-block:4px}
+.headline .l3{font-size:clamp(24px,6.6vw,38px);color:var(--lime);line-height:1.15}
+.headline::before,.headline::after{content:"";width:48px;height:1px;background:rgba(232,240,223,.4)}
+.headline::before{margin-bottom:10px}.headline::after{margin-top:10px}
 .tease p.copy{color:var(--mist);opacity:.85;font-size:15.5px;max-width:34ch;margin:14px auto 0}
 .frame{position:relative;max-width:400px;margin:38px auto 0;padding:34px 26px 30px;border-radius:200px 200px 24px 24px;
   background:radial-gradient(120% 90% at 50% 0%,#245433 0%,var(--green) 70%);border:1px solid rgba(139,184,68,.45)}
@@ -124,9 +130,7 @@ input.err{border-color:#C0392B;background:#FDF3F1}
 
 /* ---------- INSTAGRAM ---------- */
 .ig{background:var(--white);padding-block:52px 0;position:relative}
-.ig::before{content:"";position:absolute;left:0;right:0;top:-1px;height:60px;background:var(--green);border-radius:0 0 50% 50% / 0 0 100% 100%}
 .ig-box{position:relative;max-width:500px;margin:0 auto;background:var(--green);color:var(--white);border-radius:24px;padding:32px 22px 24px;text-align:center;overflow:hidden;box-shadow:0 24px 50px -26px rgba(24,65,38,.7)}
-.ig-box::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--orange);opacity:.16}
 .ig-box .step{color:var(--lime)}
 .ig-box h2{font-size:clamp(28px,7.4vw,36px);line-height:1.1;text-wrap:balance}
 .ig-box h2 em{color:var(--orange-soft)}
@@ -223,7 +227,11 @@ footer img{height:26px;width:auto}
 </header>
 
 <section class="tease gut" id="descubre">
-  <h2 class="display rv">Gana una experiencia <em>todo incluido</em> en los Páramos Mágicos de Capacho</h2>
+  <h2 class="display headline rv" aria-label="Gana una experiencia todo incluido en los Páramos Mágicos de Capacho">
+    <span class="l1">Gana una experiencia</span>
+    <span class="l2">Todo incluido</span>
+    <span class="l3">en los Páramos Mágicos<br>de Capacho</span>
+  </h2>
 </section>
 
 <section class="reg gut">
@@ -252,7 +260,7 @@ footer img{height:26px;width:auto}
 <section class="ig gut" id="ig">
   <div class="ig-box rv">
     <span class="step">Paso 2 · Obligatorio</span>
-    <h2 class="display">¿Cómo <em>participar</em>?</h2>
+    <h2 class="display">¿Cómo participar?</h2>
     <p>Tu participación solo es válida si completas estos dos pasos en Instagram.</p>
     <ol class="how">
       <li>
