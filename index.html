@@ -143,7 +143,7 @@ input.err{border-color:#C0392B;background:#FDF3F1}
 .avatar{width:46px;height:46px;border-radius:50%;padding:2px;background:linear-gradient(45deg,var(--lime),var(--orange));flex:none}
 .avatar img{width:100%;height:100%;border-radius:50%;border:2px solid var(--green)}
 .profile div{min-width:0}
-.profile b{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile b{display:block;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .profile small{font-size:12px;color:var(--mist);opacity:.8}
 .profile .follow{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--lime);border-radius:999px;padding:7px 12px;flex:none}
 
@@ -152,7 +152,12 @@ input.err{border-color:#C0392B;background:#FDF3F1}
 .how .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange);color:var(--white);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:17px}
 .how-body{min-width:0;flex:1}
 .how h3{font-size:15px;font-weight:600;line-height:1.35;color:var(--white);margin-top:5px}
-.post-embed{margin-top:14px;border-radius:14px;overflow:hidden;background:var(--white)}
+.latest{position:relative;margin-top:22px;text-align:left}
+.latest>b{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.latest .profile{margin-top:0}
+.latest .post-embed+.profile{margin-top:12px}
+.latest .btn-ig{margin-top:14px}
+.post-embed{border-radius:14px;overflow:hidden;background:var(--white)}
 .post-embed .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .how .btn-ig{margin-top:14px;font-size:13px;padding:14px}
 .accounts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
@@ -221,7 +226,6 @@ footer img{height:26px;width:auto}
     <a href="#" id="logo" target="_blank" rel="noopener" aria-label="Instagram de Páramos Mágicos"><img class="badge" src="mark.webp" alt="Páramos Mágicos de Capacho"></a>
     <p class="eyebrow">Participa y gana</p>
     <h1 class="display big" aria-label="Gran sorteo"><span class="w w1">Gran</span><span class="w w2">Sorteo</span></h1>
-    <p class="place">Capacho · Táchira</p>
   </div>
   <a class="scroll-cue" href="#descubre"><span>Desliza y descubre</span><span class="line"></span></a>
 </header>
@@ -281,7 +285,6 @@ footer img{height:26px;width:auto}
         <span class="num">2</span>
         <div class="how-body">
           <h3>Comenta la publicación del concurso y etiqueta a la persona con quien te gustaría descubrir los Páramos Mágicos de Capacho</h3>
-          <div class="post-embed" id="embed" hidden></div>
           <a class="btn btn-ig" id="post" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>
             Ir a la publicación
@@ -292,6 +295,16 @@ footer img{height:26px;width:auto}
     <div class="rules">
       <b>Condiciones</b>
       <p>Solo se permitirá un comentario por participante. No se aceptarán etiquetas de famosos, marcas o cuentas ficticias. Se verificará el cumplimiento de todos los requisitos para validar al ganador.</p>
+    </div>
+    <div class="latest">
+      <b>Última publicación</b>
+      <div class="post-embed" id="embed" hidden></div>
+      <a class="profile" id="profile" href="#" target="_blank" rel="noopener">
+        <span class="avatar"><img src="mark.webp" alt=""></span>
+        <div><b>@paramosmagicosdecapacho</b><small>Instagram oficial</small></div>
+        <span class="follow">Seguir</span>
+      </a>
+      <a class="btn btn-ig" id="post2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg> Ir a la publicación</a>
     </div>
   </div>
 </section>
@@ -306,7 +319,7 @@ const CONFIG = {
   FORM_ID: "1FAIpQLSfGQ0yJrnS40-dsa7WCORUeP_hsNZY8jAXL2x8S4s6ZigHSdg", // Google Form "Sorteo Fitven 2026"
   ENTRY: { nombre: "entry.816224733", telefono: "entry.411879700", correo: "entry.14543412", origen: "entry.1667148342" },
   POST_URL: "",                                  // publicación del sorteo
-  IG_HANDLE: "",                                 // usuario de Instagram, sin @ (ej. paramosmagicos)
+  IG_HANDLE: "paramosmagicosdecapacho",                                 // usuario de Instagram, sin @ (ej. paramosmagicos)
   IG_URL: "https://www.instagram.com/",          // perfil de Páramos Mágicos
   WISE_URL: "https://www.instagram.com/"         // Instagram de Wais Digital
 };
@@ -314,8 +327,8 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 document.documentElement.classList.add('js');
 const igUrl = CONFIG.IG_HANDLE ? 'https://www.instagram.com/' + CONFIG.IG_HANDLE + '/' : CONFIG.IG_URL;
-$('logo').href = igUrl;
-$('post').href = CONFIG.POST_URL || igUrl;
+$('logo').href = $('profile').href = igUrl;
+$('post').href = $('post2').href = CONFIG.POST_URL || igUrl;
 if (CONFIG.POST_URL) {
   const em = $('embed'); em.hidden = false;
   em.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + CONFIG.POST_URL.split('?')[0] + '" data-instgrm-version="14"></blockquote>';
