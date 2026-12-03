@@ -217,12 +217,10 @@ footer img{height:26px;width:auto}
         <h2 class="display">Regístrate para participar</h2>
         <p class="lead">Déjanos tus datos para inscribirte y poder contactarte si resultas ganador.</p>
       </header>
-      <div class="row">
-        <label for="nombre"><span>Nombre</span><input id="nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required></label>
-        <label for="apellido"><span>Apellido</span><input id="apellido" name="apellido" autocomplete="family-name" placeholder="Tu apellido" required></label>
-      </div>
+      <label for="nombre"><span>Nombre y apellido</span><input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre y apellido" required></label>
       <label for="telefono"><span>Teléfono</span><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="0414 123 4567" required></label>
       <label for="correo"><span>Correo electrónico</span><input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required></label>
+      <label for="origen"><span>¿De dónde nos visitas?</span><input id="origen" name="origen" autocomplete="address-level2" placeholder="Ciudad o estado" required></label>
       <button class="btn" type="submit" id="btn">Quiero participar</button>
       <p class="msg" id="msg" role="alert"></p>
     </form>
@@ -258,8 +256,8 @@ footer img{height:26px;width:auto}
 <script>
 /* =================== CONFIGURACIÓN =================== */
 const CONFIG = {
-  FORM_ID: "",                                   // ID del Google Form (entre /d/e/ y /viewform)
-  ENTRY: { nombre: "", apellido: "", telefono: "", correo: "" }, // entry.XXXXX del enlace prellenado
+  FORM_ID: "1FAIpQLSfGQ0yJrnS40-dsa7WCORUeP_hsNZY8jAXL2x8S4s6ZigHSdg", // Google Form "Sorteo Fitven 2026"
+  ENTRY: { nombre: "entry.816224733", telefono: "entry.411879700", correo: "entry.14543412", origen: "entry.1667148342" },
   POST_URL: "",                                  // publicación del sorteo
   IG_HANDLE: "",                                 // usuario de Instagram, sin @ (ej. paramosmagicos)
   IG_URL: "https://www.instagram.com/",          // perfil de Páramos Mágicos
