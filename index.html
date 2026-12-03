@@ -161,6 +161,11 @@ input.err{border-color:#C0392B;background:#FDF3F1}
 .valid-main em{font-style:normal;color:var(--orange-soft)}
 .ig-box .valid-sub{margin:8px 0 0;max-width:none;font-size:13.5px;color:var(--mist);opacity:.8}
 .ig-box>.btn-ig{margin-top:24px}
+.valid{animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(216,92,49,.45);border-color:rgba(216,92,49,.7)}50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(216,92,49,0);border-color:rgba(240,138,85,1)}}
+.valid-main em{animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{color:var(--orange-soft)}50%{color:#FFD2B8}}
+@media (prefers-reduced-motion:reduce){.valid,.valid-main em{animation:none}}
 .latest{position:relative;margin-top:24px;text-align:left}
 .latest .btn-ig{margin-top:16px}
 .post{display:block;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#262626;text-align:left;box-shadow:0 10px 30px -14px rgba(0,0,0,.5);transition:transform .2s}
