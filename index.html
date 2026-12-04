@@ -189,7 +189,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:12px;background
 footer::before{content:"";width:40px;height:2px;background:linear-gradient(90deg,var(--lime) 0 50%,var(--orange) 50% 100%);margin-bottom:8px}
 footer a{display:block;transition:opacity .2s}
 footer a:hover{opacity:.75}
-footer img{height:26px;width:auto}
+footer img{height:44px;width:auto}
 
 @media (prefers-reduced-motion:reduce){
   .sun,.glow,.ridge,.badge,.eyebrow,.big .w,.place,.scroll-cue{animation:none;opacity:1;transform:none}
@@ -319,14 +319,14 @@ footer img{height:26px;width:auto}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 3 11 14M22 3l-7 19-4-8-8-4z"/></svg>
           </div>
           <b>paramosmagicosdecapacho</b> Gana una experiencia todo incluido ✦ Sorteo Fitven 2026.
-          <div class="more">Ver perfil en Instagram →</div>
+          <div class="more">Ver publicación en Instagram →</div>
         </div>
       </a>
     </div>
   </div>
 </section>
 
-<footer class="gut"><span>Diseñado por</span><a id="wise" href="#" target="_blank" rel="noopener" aria-label="Instagram de Wais Digital"><img src="wais-navy.webp" alt="Wais"></a></footer>
+<footer class="gut"><span>Developed by</span><a id="wise" href="#" target="_blank" rel="noopener" aria-label="Instagram de Wais Digital"><img src="wais-color.webp" alt="Wais · marketing inteligente"></a></footer>
 
 <iframe name="gf" style="display:none" title="envío"></iframe>
 
@@ -335,16 +335,17 @@ footer img{height:26px;width:auto}
 const CONFIG = {
   FORM_ID: "1FAIpQLSfGQ0yJrnS40-dsa7WCORUeP_hsNZY8jAXL2x8S4s6ZigHSdg", // Google Form "Sorteo Fitven 2026"
   ENTRY: { nombre: "entry.816224733", telefono: "entry.411879700", correo: "entry.14543412", origen: "entry.1667148342", instagram: "entry.447652453" },
-  POST_URL: "",                                  // publicación del sorteo
+  POST_URL: "https://www.instagram.com/reel/DgiY34YyHM_/",                                  // publicación del sorteo
   IG_HANDLE: "paramosmagicosdecapacho",                                 // usuario de Instagram, sin @ (ej. paramosmagicos)
   IG_URL: "https://www.instagram.com/",          // perfil de Páramos Mágicos
-  WISE_URL: "https://www.instagram.com/"         // Instagram de Wais Digital
+  WISE_URL: "https://www.instagram.com/waisdigital/"         // Instagram de Wais Digital
 };
 /* ===================================================== */
 const $ = id => document.getElementById(id);
 document.documentElement.classList.add('js');
 const igUrl = CONFIG.IG_HANDLE ? 'https://www.instagram.com/' + CONFIG.IG_HANDLE + '/' : CONFIG.IG_URL;
-$('logo').href = $('profile').href = igUrl;
+$('logo').href = igUrl;
+$('profile').href = CONFIG.POST_URL || igUrl;
 $('post').href = CONFIG.POST_URL || igUrl;
 $('wise').href = CONFIG.WISE_URL;
 
